@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ნეირომარკეტინგის პრეზენტაცია - მარიამ ფირალიშვილი</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@100..900&display=swap');
+        
+        body { 
+            font-family: 'Noto Sans Georgian', sans-serif; 
+            overflow: hidden;
+            background-color: #f1f5f9;
+            margin: 0;
+        }
+
+        .slide { 
+            display: none; 
+            height: 100vh; 
+            width: 100vw; 
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out; 
+        }
+
+        .slide.active { 
+            display: flex; 
+            opacity: 1; 
+        }
+
+        .bg-gradient-premium { 
+            background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #4c1d95 100%); 
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); opacity: 0.12; }
+            50% { transform: scale(1.15); opacity: 0.2; }
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: 0;
+            animation: pulse-slow 12s infinite ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .progress-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            transition: all 0.3s ease;
+        }
+        .progress-dot.active {
+            width: 18px;
+            background: #6366f1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 0: Title -->
+    <div class="slide active bg-gradient-premium text-white relative flex-col items-center justify-center text-center p-8 overflow-hidden">
+        <div class="blob bg-purple-500 w-[600px] h-[600px] top-[-150px] left-[-150px]"></div>
+        <div class="blob bg-slate-500 w-[600px] h-[600px] bottom-[-150px] right-[-150px]"></div>
+        
+        <div class="z-10 flex flex-col items-center">
+            <div class="mb-8 inline-block p-6 bg-white/5 rounded-[2rem] backdrop-blur-xl border border-white/10 shadow-2xl animate-bounce">
+                <i class="fas fa-brain fa-5x text-purple-300 drop-shadow-[0_0_15px_rgba(168,85,247,0.5)]"></i>
+            </div>
+            <h2 class="text-purple-200 font-bold tracking-[0.5em] uppercase text-xs mb-6 opacity-70">სამაგისტრო ნაშრომი</h2>
+            <h1 class="text-6xl md:text-7xl font-black leading-tight max-w-5xl mb-10 drop-shadow-2xl tracking-tight">
+                ნეირომარკეტინგის <span class="text-purple-400">მიმართება</span> პიართან
+            </h1>
+            <div class="w-40 h-2 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full mb-10"></div>
+            <div class="space-y-3">
+                <p class="text-4xl font-light tracking-tight">მარიამ <span class="font-bold">ფირალიშვილი</span></p>
+                <p class="text-xl text-slate-400 font-medium italic">აკადემიური ხელმძღვანელი: ასოც. პროფესორი თამარ კერძაია</p>
+            </div>
+            <button onclick="nextSlide()" class="mt-16 px-10 py-4 bg-white/10 hover:bg-white text-white hover:text-indigo-900 border border-white/20 rounded-2xl transition-all flex items-center gap-4 group backdrop-blur-md">
+                დაწყება <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- UI Wrapper -->
+    <div id="presentation-ui" class="hidden h-screen w-screen flex items-center justify-center p-4 md:p-8 bg-slate-200">
+        <div class="w-full max-w-6xl aspect-[16/10] glass-card rounded-[3rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.2)] overflow-hidden flex flex-col relative">
+            
+            <!-- Header -->
+            <div class="h-24 px-12 flex items-center justify-between border-b border-slate-100 bg-white/80">
+                <div class="flex items-center gap-5">
+                    <div id="slide-icon-box" class="w-14 h-14 bg-slate-900 text-white rounded-[1.2rem] flex items-center justify-center shadow-xl transition-all duration-500">
+                        <i id="slide-icon" class="fas fa-info-circle text-xl text-purple-400"></i>
+                    </div>
+                    <div>
+                        <h2 id="slide-title" class="text-2xl font-black text-slate-800 tracking-tighter">სათაური</h2>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">სამაგისტრო ნაშრომი • მარიამ ფირალიშვილი</p>
+                    </div>
+                </div>
+                <div id="slide-number" class="text-xl font-black text-slate-200 tracking-tighter">01 / 12</div>
+            </div>
+
+            <!-- Content Area -->
+            <div id="slide-content" class="flex-1 p-12 flex items-center justify-center overflow-hidden bg-slate-50/30">
+            </div>
+
+            <!-- Footer Navigation -->
+            <div class="h-20 px-12 flex items-center justify-between bg-white border-t border-slate-50">
+                <div id="dots-container" class="flex gap-1.5">
+                </div>
+                <div class="flex gap-3 z-30">
+                    <button onclick="prevSlide()" class="group w-12 h-12 rounded-xl bg-slate-50 text-slate-400 hover:bg-slate-200 hover:text-slate-800 transition-all flex items-center justify-center border border-slate-100">
+                        <i class="fas fa-chevron-left text-sm"></i>
+                    </button>
+                    <button onclick="nextSlide()" class="group px-6 h-12 rounded-xl bg-slate-900 text-white hover:bg-purple-700 shadow-lg shadow-slate-200 transition-all flex items-center gap-2 active:scale-95">
+                        <span class="font-bold text-[10px] uppercase tracking-widest">შემდეგი</span>
+                        <i class="fas fa-chevron-right text-xs text-purple-400"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="absolute bottom-0 left-0 h-1 bg-slate-100 w-full">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-purple-500 to-indigo-600 transition-all duration-1000 ease-out" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const slides = [
+            { type: 'title' },
+            {
+                title: "კვლევის აქტუალობა",
+                icon: "bullseye",
+                color: "bg-slate-900",
+                content: `
+                    <div class="grid grid-cols-2 gap-12 w-full animate-fadeIn">
+                        <div class="space-y-6">
+                            <div class="inline-block px-4 py-1 bg-purple-100 text-purple-700 rounded-full text-[10px] font-bold uppercase tracking-widest">პრობლემატიკა</div>
+                            <h3 class="text-4xl font-black text-slate-800 leading-tight">რატომ არის პიარი <span class="text-purple-600">კრიზისში?</span></h3>
+                            <p class="text-lg text-slate-600 leading-relaxed font-light">ტრადიციული კითხვარები და ფოკუს-ჯგუფები ხშირად ცდება. რატომ? იმიტომ რომ ადამიანები ყოველთვის არ ამბობენ იმას, რასაც გრძნობენ.</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-3"><i class="fas fa-circle-xmark text-rose-500 mt-1"></i> <span class="text-slate-700 font-medium">სუბიექტურობის ფაქტორი</span></li>
+                                <li class="flex items-start gap-3"><i class="fas fa-circle-xmark text-rose-500 mt-1"></i> <span class="text-slate-700 font-medium">სოციალური სასურველობის მიკერძოება</span></li>
+                                <li class="flex items-start gap-3"><i class="fas fa-circle-xmark text-rose-500 mt-1"></i> <span class="text-slate-700 font-medium">ქვეცნობიერი ბარიერები</span></li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-8 rounded-[3rem] shadow-2xl border border-slate-100 flex flex-col justify-center gap-6">
+                            <div class="flex items-center gap-6 p-4 bg-slate-50 rounded-2xl">
+                                <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-purple-600 font-black">01</div>
+                                <div class="text-sm font-bold text-slate-800">რეალური ემოციის გაზომვა</div>
+                            </div>
+                            <div class="flex items-center gap-6 p-4 bg-slate-50 rounded-2xl">
+                                <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-purple-600 font-black">02</div>
+                                <div class="text-sm font-bold text-slate-800">ყურადღების ფოკუსის დადგენა</div>
+                            </div>
+                            <div class="flex items-center gap-6 p-4 bg-slate-50 rounded-2xl">
+                                <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-purple-600 font-black">03</div>
+                                <div class="text-sm font-bold text-slate-800">ბრენდის მიმართ ნდობის ფორმირება</div>
+                            </div>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "ნეირომეცნიერული ხელსაწყოები",
+                icon: "microscope",
+                color: "bg-purple-600",
+                content: `
+                    <div class="grid grid-cols-3 gap-6 w-full animate-fadeIn">
+                        <div class="p-8 bg-white rounded-[2rem] shadow-lg border border-slate-50 space-y-4">
+                            <div class="w-14 h-14 bg-rose-50 text-rose-600 rounded-xl flex items-center justify-center text-2xl"><i class="fas fa-eye"></i></div>
+                            <h4 class="font-black text-slate-800 text-xl">Eye-Tracking</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">სად ჩერდება მომხმარებლის მზერა? სითბური რუკები (Heatmaps) გვაჩვენებს პიარ ვიზუალის ყველაზე ეფექტურ წერტილებს.</p>
+                        </div>
+                        <div class="p-8 bg-white rounded-[2rem] shadow-lg border border-slate-50 space-y-4">
+                            <div class="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-2xl"><i class="fas fa-wave-square"></i></div>
+                            <h4 class="font-black text-slate-800 text-xl">EEG კვლევა</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">ტვინის ელექტრული აქტივობა გვეუბნება: აღძრა თუ არა პიარ კამპანიამ ინტერესი თუ გამოიწვია მოწყენილობა?</p>
+                        </div>
+                        <div class="p-8 bg-white rounded-[2rem] shadow-lg border border-slate-50 space-y-4">
+                            <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-2xl"><i class="fas fa-face-smile"></i></div>
+                            <h4 class="font-black text-slate-800 text-xl">Facial Coding</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">სახის მიმიკების ანალიზი წამის მეასედებში. მიკრო-ემოციები არ ტყუიან, როცა ბრენდს ვუყურებთ.</p>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "ნეირო-სთორითელინგი",
+                icon: "feather-pointed",
+                color: "bg-slate-900",
+                content: `
+                    <div class="flex gap-12 w-full animate-fadeIn items-center">
+                        <div class="flex-1 space-y-8">
+                            <h3 class="text-4xl font-black text-slate-800 leading-tight">ამბავი, რომელიც <br><span class="text-purple-600">ტვინს ცვლის</span></h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-4 p-5 bg-white rounded-2xl shadow-sm border-l-4 border-purple-500">
+                                    <div class="font-black text-purple-600">ოქსიტოცინი</div>
+                                    <p class="text-sm text-slate-600 italic">"ნდობის ჰორმონი" - გამოიყოფა ემოციური ისტორიის დროს და ზრდის ბრენდისადმი ლოიალობას.</p>
+                                </div>
+                                <div class="flex items-start gap-4 p-5 bg-white rounded-2xl shadow-sm border-l-4 border-indigo-500">
+                                    <div class="font-black text-indigo-600">დოფამინი</div>
+                                    <p class="text-sm text-slate-600 italic">გვეხმარება ინფორმაციის დამახსოვრებაში და ქმნის პოზიტიურ მოლოდინს.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-1 bg-slate-900 p-10 rounded-[4rem] text-center text-white space-y-4 shadow-2xl">
+                             <i class="fas fa-theater-masks text-purple-400 fa-5x mb-4"></i>
+                             <p class="text-xl font-light italic opacity-80">"თუ არ არსებობს ემოცია, არ არსებობს მეხსიერება."</p>
+                             <div class="h-1 w-20 bg-purple-500 mx-auto rounded-full"></div>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "ფერთა ფსიქოლოგია PR-ში",
+                icon: "palette",
+                color: "bg-purple-600",
+                content: `
+                    <div class="grid grid-cols-2 gap-8 w-full animate-fadeIn">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-6 p-4 bg-white rounded-2xl shadow-sm hover:translate-x-2 transition-all">
+                                <div class="w-12 h-12 bg-blue-600 rounded-full"></div>
+                                <div><h4 class="font-bold text-slate-800">ლურჯი</h4><p class="text-xs text-slate-500">ნდობა, სტაბილურობა, ავტორიტეტი. (მაგ: საბანკო სექტორი)</p></div>
+                            </div>
+                            <div class="flex items-center gap-6 p-4 bg-white rounded-2xl shadow-sm hover:translate-x-2 transition-all">
+                                <div class="w-12 h-12 bg-red-600 rounded-full"></div>
+                                <div><h4 class="font-bold text-slate-800">წითელი</h4><p class="text-xs text-slate-500">ენერგია, ვნება, სასწრაფო მოქმედება. (მაგ: Coca-Cola)</p></div>
+                            </div>
+                            <div class="flex items-center gap-6 p-4 bg-white rounded-2xl shadow-sm hover:translate-x-2 transition-all">
+                                <div class="w-12 h-12 bg-amber-400 rounded-full"></div>
+                                <div><h4 class="font-bold text-slate-800">ყვითელი</h4><p class="text-xs text-slate-500">ოპტიმიზმი, სიხარული, ყურადღება. (მაგ: McDonald's)</p></div>
+                            </div>
+                        </div>
+                        <div class="p-10 bg-slate-50 rounded-[3rem] border-2 border-dashed border-slate-200 flex flex-col justify-center text-center space-y-4">
+                            <h4 class="text-2xl font-black text-slate-800 italic">90 წამი</h4>
+                            <p class="text-slate-500">ადამიანი ქვეცნობიერად აკეთებს პროდუქტის შეფასებას პირველ 90 წამში და ამ გადაწყვეტილების 60-90% მხოლოდ ფერზეა დამოკიდებული.</p>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "კრიზისული პიარი და ამიგდალა",
+                icon: "shield-halved",
+                color: "bg-rose-600",
+                content: `
+                    <div class="grid grid-cols-2 gap-12 w-full animate-fadeIn items-center">
+                        <div class="space-y-6">
+                            <h3 class="text-4xl font-black text-slate-800 leading-tight">შიშის მართვა</h3>
+                            <p class="text-lg text-slate-600 font-light">კრიზისის დროს ტვინი გადადის "ბრძოლის ან გაქცევის" (Fight or Flight) რეჟიმში. ამაზე პასუხისმგებელია <b>ამიგდალა</b>.</p>
+                            <div class="bg-rose-50 p-6 rounded-3xl border border-rose-100">
+                                <h4 class="font-bold text-rose-700 mb-2">ნეირო-რჩევა:</h4>
+                                <p class="text-sm text-rose-600">კრიზისულ პიარში პირველი გზავნილი უნდა იყოს "დამამშვიდებელი", რათა 'გამოვრთოთ' ამიგდალა და 'ჩავრთოთ' ნეოკორტექსი (ლოგიკა).</p>
+                            </div>
+                        </div>
+                        <div class="relative h-64 bg-slate-100 rounded-[3rem] overflow-hidden flex items-center justify-center">
+                            <div class="absolute inset-0 opacity-10 flex items-center justify-center"><i class="fas fa-radiation fa-10x"></i></div>
+                            <i class="fas fa-brain text-rose-500 fa-6x relative z-10 animate-pulse"></i>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "ეთიკური საზღვრები",
+                icon: "scale-balanced",
+                color: "bg-slate-900",
+                content: `
+                    <div class="grid grid-cols-2 gap-8 w-full animate-fadeIn">
+                        <div class="p-8 bg-white rounded-[3rem] shadow-xl border border-slate-50 space-y-4 text-center">
+                            <div class="w-16 h-16 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-times fa-2x"></i></div>
+                            <h4 class="text-2xl font-black text-slate-800">მანიპულაცია</h4>
+                            <p class="text-sm text-slate-500">მომხმარებლის სუსტი წერტილების გამოყენება მისი ნების საწინააღმდეგოდ.</p>
+                        </div>
+                        <div class="p-8 bg-white rounded-[3rem] shadow-xl border border-slate-50 space-y-4 text-center">
+                            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-check fa-2x"></i></div>
+                            <h4 class="text-2xl font-black text-slate-800">ეთიკური PR</h4>
+                            <p class="text-sm text-slate-500">მომხმარებლის ნამდვილი საჭიროებების გაგება და კომუნიკაციის გაუმჯობესება.</p>
+                        </div>
+                        <div class="col-span-2 p-6 bg-slate-900 rounded-2xl text-center">
+                            <p class="text-purple-300 font-bold italic">"ნეირომარკეტინგი არის 'რენტგენი', არა 'იარაღი'."</p>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "პრაქტიკული რეკომენდაციები",
+                icon: "list-check",
+                color: "bg-emerald-600",
+                content: `
+                    <div class="grid grid-cols-2 gap-8 w-full animate-fadeIn">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 p-5 bg-white rounded-2xl shadow-sm border-r-4 border-emerald-500">
+                                <i class="fas fa-star text-emerald-500"></i>
+                                <span class="font-bold text-slate-700">გამოიყენეთ ემოციური სახეები</span>
+                            </div>
+                            <div class="flex items-center gap-4 p-5 bg-white rounded-2xl shadow-sm border-r-4 border-emerald-500">
+                                <i class="fas fa-star text-emerald-500"></i>
+                                <span class="font-bold text-slate-700">Storytelling > მონაცემები</span>
+                            </div>
+                            <div class="flex items-center gap-4 p-5 bg-white rounded-2xl shadow-sm border-r-4 border-emerald-500">
+                                <i class="fas fa-star text-emerald-500"></i>
+                                <span class="font-bold text-slate-700">მინიმალისტური დიზაინი</span>
+                            </div>
+                        </div>
+                        <div class="bg-emerald-50 p-10 rounded-[3rem] flex items-center justify-center text-center">
+                            <p class="text-xl text-emerald-800 font-medium leading-relaxed">პიარ სპეციალისტმა უნდა იცოდეს არა მხოლოდ რა თქვას, არამედ როგორ აღიქვამს ამას ადამიანის ტვინი ქვეცნობიერ დონეზე.</p>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "დასკვნა",
+                icon: "graduation-cap",
+                color: "bg-slate-900",
+                content: `
+                    <div class="flex gap-12 w-full animate-fadeIn items-center">
+                        <div class="flex-1 space-y-6">
+                            <h3 class="text-5xl font-black text-slate-800">მთავარი <span class="text-purple-600">მიგნება</span></h3>
+                            <p class="text-2xl text-slate-600 font-light italic leading-snug">"ნეირომარკეტინგი და პიარი ერთად ქმნიან მეცნიერულად დასაბუთებულ კომუნიკაციას, სადაც ყოველი სიტყვა და ფერი მიზანმიმართულია."</p>
+                        </div>
+                        <div class="w-80 h-80 bg-slate-900 rounded-full flex flex-col items-center justify-center text-white shadow-2xl relative">
+                            <div class="absolute inset-0 border-8 border-purple-500/20 rounded-full animate-ping"></div>
+                            <i class="fas fa-award text-purple-400 fa-5x mb-4"></i>
+                            <span class="text-xs tracking-widest uppercase font-black">Success</span>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "გმადლობთ ყურადღებისთვის!",
+                icon: "heart",
+                color: "bg-rose-500",
+                content: `
+                    <div class="text-center space-y-12 animate-fadeIn w-full">
+                        <div class="relative inline-block">
+                             <div class="absolute -inset-4 bg-purple-500/20 blur-2xl rounded-full"></div>
+                             <h2 class="text-6xl font-black text-slate-800 tracking-tighter relative">კითხვები?</h2>
+                        </div>
+                        <div class="flex justify-center gap-3">
+                            <div class="w-12 h-1.5 bg-purple-600 rounded-full"></div>
+                            <div class="w-1.5 h-1.5 bg-slate-300 rounded-full"></div>
+                            <div class="w-1.5 h-1.5 bg-slate-300 rounded-full"></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-8 max-w-2xl mx-auto pt-8">
+                            <div class="p-6 bg-white rounded-[2rem] shadow-sm border border-slate-100 flex items-center gap-4 transition-transform hover:scale-105">
+                                <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center text-slate-800"><i class="fas fa-envelope"></i></div>
+                                <div class="text-left font-bold text-slate-600 text-xs">piralishvilimariam9@gmail.com</div>
+                            </div>
+                            <div class="p-6 bg-white rounded-[2rem] shadow-sm border border-slate-100 flex items-center gap-4 transition-transform hover:scale-105">
+                                <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center text-slate-800"><i class="fas fa-phone"></i></div>
+                                <div class="text-left font-bold text-slate-600 text-sm">591 05 95 33</div>
+                            </div>
+                        </div>
+                    </div>`
+            },
+            { type: 'end' }
+        ];
+
+        let currentSlide = 0;
+
+        const dotsContainer = document.getElementById('dots-container');
+        slides.forEach((_, index) => {
+            if (index > 0 && index < slides.length - 1) {
+                const dot = document.createElement('div');
+                dot.className = `progress-dot dot-${index}`;
+                dotsContainer.appendChild(dot);
+            }
+        });
+
+        function updateSlide() {
+            const slideData = slides[currentSlide];
+            const titleSlide = document.querySelector('.slide');
+            const mainUI = document.getElementById('presentation-ui');
+            
+            if (currentSlide === 0) {
+                titleSlide.classList.add('active');
+                mainUI.classList.add('hidden');
+            } else if (slideData.type === 'end') {
+                currentSlide--; 
+                updateSlide();
+            } else {
+                titleSlide.classList.remove('active');
+                mainUI.classList.remove('hidden');
+                
+                document.getElementById('slide-title').innerText = slideData.title;
+                document.getElementById('slide-icon').className = `fas fa-${slideData.icon} text-xl text-purple-400`;
+                document.getElementById('slide-icon-box').className = `w-14 h-14 ${slideData.color || 'bg-slate-900'} text-white rounded-[1.2rem] flex items-center justify-center shadow-xl transition-all duration-500`;
+                
+                document.getElementById('slide-content').innerHTML = `<div class="w-full">${slideData.content}</div>`;
+                
+                const totalContentSlides = slides.length - 2;
+                document.getElementById('slide-number').innerText = `${String(currentSlide).padStart(2, '0')} / ${totalContentSlides}`;
+                
+                const progress = (currentSlide / totalContentSlides) * 100;
+                document.getElementById('progress-bar').style.width = `${progress}%`;
+
+                document.querySelectorAll('.progress-dot').forEach((dot, idx) => {
+                    dot.classList.toggle('active', (idx + 1) === currentSlide);
+                });
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "ArrowRight" || e.key === " ") nextSlide();
+            if (e.key === "ArrowLeft") prevSlide();
+        });
+    </script>
+</body>
+</html> 
